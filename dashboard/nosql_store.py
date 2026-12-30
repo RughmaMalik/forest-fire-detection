@@ -40,6 +40,7 @@ class NoSQLStore:
 
         try:
             from tinydb import TinyDB
+            self._ensure_tinydb_format()
             self._tinydb = TinyDB(DB_PATH)
             self.backend = "TinyDB (Local NoSQL)"
         except ImportError:
@@ -47,12 +48,32 @@ class NoSQLStore:
             if not DB_PATH.exists():
                 DB_PATH.write_text(json.dumps({"readings": [], "alerts": []}, indent=2), encoding="utf-8")
 
-    # ---- internal helpers for JSON fallback ----
+    # ---- internal helpers for JSON / TinyDB compatibility ----
+    def _ensure_tinydb_format(self) -> None:
+        """Convert legacy list-based JSON tables to TinyDB's {doc_id: doc} dict format."""
+        if not DB_PATH.exists():
+            return
+        try:
+            data = json.loads(DB_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            return
+        if not isinstance(data, dict):
+            return
+        changed = False
+        for tbl in ("readings", "alerts"):
+            if isinstance(data.get(tbl), list):
+                data[tbl] = {str(i): doc for i, doc in enumerate(data[tbl], start=1)}
+                changed = True
+        if changed:
+            DB_PATH.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
     def _load_json(self) -> Dict[str, List[Dict[str, Any]]]:
         try:
             data = json.loads(DB_PATH.read_text(encoding="utf-8"))
             if "readings" in data and "alerts" in data:
-                return data
+                readings = list(data["readings"].values()) if isinstance(data["readings"], dict) else data["readings"]
+                alerts = list(data["alerts"].values()) if isinstance(data["alerts"], dict) else data["alerts"]
+                return {"readings": readings, "alerts": alerts}
         except Exception:
             pass
         return {"readings": [], "alerts": []}
