@@ -71,7 +71,7 @@ st.markdown("""
     color: var(--cw-ink);
   }
   .block-container {
-    padding-top: 1.5rem;
+    padding-top: 3.5rem;
     padding-bottom: 2.5rem;
     max-width: 1280px;
   }
@@ -196,7 +196,7 @@ st.markdown("""
     background: var(--cw-canvas);
     border: 1px solid var(--cw-hairline);
     border-radius: 12px;
-    padding: 15px 16px;
+    padding: 14px 14px;
     margin-bottom: 12px;
     height: 132px;
     display: flex;
@@ -212,11 +212,11 @@ st.markdown("""
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     margin-bottom: 8px;
   }
   .sensor-label {
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 500;
     color: var(--cw-ink-mute);
     white-space: nowrap;
