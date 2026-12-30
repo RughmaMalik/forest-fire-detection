@@ -1,0 +1,21 @@
+[theme]
+base = "light"
+primaryColor = "#3ecf8e"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#fafafa"
+textColor = "#171717"
+borderColor = "#dfdfdf"
+baseRadius = "6px"
+buttonRadius = "6px"
+showWidgetBorder = true
+showSidebarBorder = true
+font = "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+headingFont = "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+codeFont = "ui-monospace, Menlo, Monaco, Consolas, monospace"
+chartCategoricalColors = ["#3ecf8e", "#171717", "#644fc1", "#24b47e", "#707070"]
+
+[theme.sidebar]
+backgroundColor = "#fafafa"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#171717"
+borderColor = "#ededed"
