@@ -1,7 +1,5 @@
 # Smart Forest Fire Detection & Early Warning System (Software + ML)
 
-BS Software Engineering, 7th Semester — Fatima Jinnah Women University
-
 ## Folder Structure
 - `firmware/sketch.ino` — Complete ESP32 firmware (sensors, 0–100 risk score, two-sensor rule, flame override, ThingSpeak + offline bulk upload, ntfy push alerts, dry-season mode, on-node Logistic Regression ML predictor).
 - `firmware/libraries.txt` — Libraries needed in Wokwi / Arduino IDE.
